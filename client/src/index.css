@@ -1,0 +1,118 @@
+body {
+  font-family: Arial, sans-serif;
+ 
+  margin: 0;
+  padding: 0;
+  background-color:lightcyan;
+}
+
+h1 {
+  text-align: center;
+  margin: 20px 0;
+  color: rgb(9, 121, 65);
+  text-decoration: underline;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  background: lightgreen;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input, textarea {
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+button {
+  padding: 8px 12px;
+  margin-top: 6px;
+  background: rgb(10, 122, 35);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button:hover {
+  background: #4655d4;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+li {
+  background: #f9f9f9;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-weight: bold;
+  color: #4655d4;
+}
+
+.desc {
+  font-size: 14px;
+  color: #555;
+}
+
+li div {
+  display: flex;
+  gap: 8px;
+}
+
+.editBtn {
+  background: #f0ad4e;
+}
+
+.editBtn:hover {
+  background: blue;
+}
+
+.deleteBtn {
+  background: #d9534f;
+}
+
+.deleteBtn:hover {
+  background:blue;
+}
+
+.completed .title,
+.completed .desc {
+  text-decoration: line-through;
+  color: gray !important;
+  opacity: 0.7;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  max-height: 300px;   
+  overflow-y: auto;    
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}

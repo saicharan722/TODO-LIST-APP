@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="React Todo List App with MongoDB" />
+    <title>Todo List App</title>
+    <!-- Optional: favicon -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+   <script>
+  const form = document.querySelector('.todo-form');
+  const taskList = document.querySelector('.task-list');
+
+  form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const taskInput = form.querySelector('input');
+  const descInput = form.querySelector('textarea'); 
+  const taskText = taskInput.value.trim();
+  const taskDescription = descInput.value.trim();
+
+  if (!taskText) return;
+
+  const taskCard = document.createElement('div');
+  taskCard.className = 'task-card';
+
+  const taskInfo = document.createElement('div');
+  taskInfo.className = 'task-info';
+
+  
+  const taskTitle = document.createElement('strong');
+  taskTitle.textContent = taskText;
+
+  
+  const taskDesc = document.createElement('small');
+  taskDesc.className = 'task-desc';
+  taskDesc.textContent = taskDescription;
+
+ 
+  const timestamp = document.createElement('small');
+  timestamp.className = 'task-timestamp';
+  const now = new Date();
+  timestamp.textContent = `Added: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}`;
+
+  
+  taskInfo.appendChild(taskTitle);
+  taskInfo.appendChild(taskDesc);
+  taskInfo.appendChild(timestamp);
+
+  const buttons = document.createElement('div');
+  buttons.className = 'task-buttons';
+
+  const completeBtn = document.createElement('button');
+  completeBtn.className = 'complete-btn';
+  completeBtn.textContent = '✔';
+  completeBtn.addEventListener('click', () => {
+    taskCard.classList.toggle('task-completed');
+  });
+
+ const editBtn = document.createElement('button');
+      editBtn.className = 'edit-btn';
+      editBtn.textContent = '✎';
+      editBtn.addEventListener('click', () => {
+        const newTitle = prompt('Edit task title:', taskTitle.textContent);
+        const newDesc = prompt('Edit task description:', taskDesc.textContent);
+        if (newTitle) taskTitle.textContent = newTitle;
+        if (newDesc !== null) taskDesc.textContent = newDesc;
+        const now = new Date();
+        timestamp.textContent = `Edited: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}`;
+      });
+
+  const deleteBtn = document.createElement('button');
+  deleteBtn.className = 'delete-btn';
+  deleteBtn.textContent = '🗑';
+  deleteBtn.addEventListener('click', () => taskCard.remove());
+
+  buttons.append(completeBtn, editBtn, deleteBtn);
+  taskCard.append(taskInfo, buttons);
+  taskList.appendChild(taskCard);
+
+  taskInput.value = '';
+  descInput.value = ''; 
+});
+
+</script>
+
+    
+  </body>
+</html>
